@@ -1,0 +1,47 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Generic Login</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <section class="card" id="login-card" aria-labelledby="login-title">
+        <h1 id="login-title">Sign in</h1>
+        <form id="login-form" novalidate>
+          <div class="field">
+            <label for="identity">Email or Username</label>
+            <input id="identity" name="identity" type="text" autocomplete="username" required minlength="3" placeholder="e.g. test@example.com or demo" />
+            <p class="hint">Use <code>test@example.com</code> or <code>demo</code></p>
+            <p class="error" id="identity-error" role="alert" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required minlength="8" placeholder="Your password" />
+            <div class="inline">
+              <input type="checkbox" id="show-password" />
+              <label for="show-password" class="checkbox">Show password</label>
+            </div>
+            <p class="hint">Use password <code>Passw0rd!</code></p>
+            <p class="error" id="password-error" role="alert" aria-live="polite"></p>
+          </div>
+
+          <button id="login-button" type="submit" class="primary">Sign in</button>
+          <p id="form-error" class="error" role="alert" aria-live="polite"></p>
+          <p id="form-success" class="success" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="card hidden" id="dashboard" aria-labelledby="dash-title">
+        <h2 id="dash-title">Welcome</h2>
+        <p id="welcome-text">You're signed in.</p>
+        <button id="logout-button" class="secondary">Log out</button>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+  </html>
